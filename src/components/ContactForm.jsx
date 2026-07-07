@@ -4,7 +4,7 @@ import { useInView } from './useInView'
 import { Send, CheckCircle2, Mail, Github, Linkedin, Code2 } from 'lucide-react'
 
 const links = [
-  { icon: Mail, href: 'mailto:pratiksingh9373070570@gmail.com', label: 'Email', color: '#4f8ef7', desc: 'Best for opportunities' },
+  { icon: Mail, href: 'mailto:pratiksingh2205@gmail.com', label: 'Email', color: '#4f8ef7', desc: 'Best for opportunities' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/pratiksingh2005/', label: 'LinkedIn', color: '#0ea5e9', desc: 'Connect professionally' },
   { icon: Github, href: 'https://github.com/Pratiksingh07-dy', label: 'GitHub', color: '#a78bfa', desc: 'Explore my code' },
   { icon: Code2, href: 'https://leetcode.com/u/pratiksingh07/', label: 'LeetCode', color: '#fb923c', desc: 'DSA profile' },
@@ -22,7 +22,7 @@ export default function ContactForm() {
     if (!form.name || !form.email || !form.message) return
     const subject = encodeURIComponent(`Message from ${form.name} — Portfolio`)
     const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`)
-    window.location.href = `mailto:pratiksingh9373070570@gmail.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:pratiksingh2205@gmail.com?subject=${subject}&body=${body}`
     setStatus('success')
     setForm({ name: '', email: '', message: '' })
   }
