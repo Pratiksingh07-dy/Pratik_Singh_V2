@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 const links = [
   { icon: Github, href: 'https://github.com/Pratiksingh07-dy', label: 'GitHub' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/pratiksingh2005/', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:pratiksingh9373070570@gmail.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:pratiksingh2205@gmail.com', label: 'Email' },
   { icon: Code2, href: 'https://leetcode.com/u/pratiksingh07/', label: 'LeetCode' },
 ]
 
