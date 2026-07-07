@@ -16,7 +16,7 @@ PERSONAL:
 - Open to AI/ML roles, internships, and collaborations
 
 SKILLS & TECH STACK:
-- Languages: Python, JavaScript, TypeScript, SQL, C, C++
+- Languages: Python, JavaScript, TypeScript, SQL
 - AI/ML: Machine Learning, Deep Learning, NLP, Computer Vision, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn
 - Generative AI: LangChain, LangGraph, RAG, Hugging Face, Sentence Transformers, Vector Embeddings, LLM Integration, Prompt Engineering
 - Computer Vision: OpenCV, TensorFlow, Keras, MobileNetV2, CNN, LSTM
@@ -46,7 +46,7 @@ LEADERSHIP & EXTRACURRICULAR:
 - Describes this role as transformative — went from introvert to confident leader
 
 CONTACT:
-- Email: pratiksingh9373070570@gmail.com
+- Email: pratiksingh2205@gmail.com
 - LinkedIn: linkedin.com/in/pratiksingh2005
 - GitHub: github.com/Pratiksingh07-dy
 - LeetCode: leetcode.com/u/pratiksingh07
