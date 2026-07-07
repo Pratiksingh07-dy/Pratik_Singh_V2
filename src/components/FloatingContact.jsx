@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, Mail, Github, Linkedin, Code2, X } from 'lucide-react'
 
 const links = [
-  { icon: Mail, href: 'mailto:pratiksingh9373070570@gmail.com', label: 'Email', color: '#4f8ef7' },
+  { icon: Mail, href: 'mailto:pratiksingh2205@gmail.com', label: 'Email', color: '#4f8ef7' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/pratiksingh2005/', label: 'LinkedIn', color: '#0ea5e9' },
   { icon: Github, href: 'https://github.com/Pratiksingh07-dy', label: 'GitHub', color: '#a78bfa' },
   { icon: Code2, href: 'https://leetcode.com/u/pratiksingh07/', label: 'LeetCode', color: '#fb923c' },
