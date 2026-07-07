@@ -70,7 +70,7 @@ export default function BuildWithMe() {
           </p>
 
           <div className="flex flex-wrap gap-3 justify-center relative z-10">
-            <a href="mailto:pratiksingh9373070570@gmail.com" className="btn-primary">
+            <a href="mailto:pratiksingh2205@gmail.com" className="btn-primary">
               <Mail size={15} /> Send Email
             </a>
             <a href="https://www.linkedin.com/in/pratiksingh2005/" target="_blank" rel="noopener noreferrer" className="btn-ghost">
