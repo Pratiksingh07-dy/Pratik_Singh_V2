@@ -5,8 +5,8 @@ import { Mail, Github, Linkedin, Code2, MessageSquare } from 'lucide-react'
 const links = [
   {
     label: 'Email',
-    value: 'pratiksingh9373070570@gmail.com',
-    href: 'mailto:pratiksingh9373070570@gmail.com',
+    value: 'pratiksingh2205@gmail.com',
+    href: 'mailto:pratiksingh2205@gmail.com',
     icon: Mail,
     color: '#4f8ef7',
     desc: 'Best for project discussions & opportunities',
