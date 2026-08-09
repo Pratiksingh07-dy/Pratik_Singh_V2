@@ -141,21 +141,22 @@ function LeetCodeWidget() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('https://alfa-leetcode-api.onrender.com/userProfile/pratiksingh07')
-      .then(r => r.json())
-      .then(d => {
-        setData({
-          totalSolved: d.totalSolved,
-          easySolved: d.easySolved,
-          mediumSolved: d.mediumSolved,
-          hardSolved: d.hardSolved,
-        })
-        setLoading(false)
-      })
-      .catch(() => {
-        setData({ totalSolved: 75, easySolved: 40, mediumSolved: 30, hardSolved: 5 })
-        setLoading(false)
-      })
+    fetch('https://leetcode-stats-api.herokuapp.com/pratiksingh07')
+  .then(r => r.json())
+  .then(d => {
+    setData({
+      totalSolved: d.totalSolved,
+      easySolved: d.easySolved,
+      mediumSolved: d.mediumSolved,
+      hardSolved: d.hardSolved
+    })
+    setLoading(false)
+  })
+  .catch(() => {
+    // Fallback to your real current stats
+    setData({ totalSolved: 75, easySolved: 40, mediumSolved: 30, hardSolved: 5 })
+    setLoading(false)
+  })
   }, [])
 
   return (
