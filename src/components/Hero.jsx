@@ -154,7 +154,7 @@ function LeetCodeWidget() {
   })
   .catch(() => {
     // Fallback to your real current stats
-    setData({ totalSolved: 75, easySolved: 40, mediumSolved: 30, hardSolved: 5 })
+    setData({ totalSolved: 128, easySolved: 39, mediumSolved: 64, hardSolved: 25 })
     setLoading(false)
   })
   }, [])
