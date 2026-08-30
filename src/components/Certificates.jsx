@@ -1,55 +1,135 @@
-
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useInView } from './useInView'
-import { Award, X, ZoomIn } from 'lucide-react'
+import { Award, Image } from 'lucide-react'
 
 const certs = [
+  // ── EXISTING 4 ──────────────────────────────────────────────────────────────
   {
     title: 'Generative AI and ChatGPT – Self Paced',
     issuer: 'GeeksforGeeks',
     issuerShort: 'GFG',
     color: '#4ade80',
-    year: '2025',
+    year: '2024',
     skills: ['Generative AI', 'Prompt Engineering', 'Transformer Models', 'AI Model Development', 'Machine Learning'],
     desc: 'Gained strong foundation in Generative AI concepts, Prompt Engineering, Transformer Models, and practical ChatGPT applications. Built skills to develop and integrate AI-powered solutions.',
-    image: '/certs/GenAI_GFG.jpg',
+    verifyNote: 'Certificate image available',
   },
   {
     title: 'Python Essentials 1',
     issuer: 'Cisco Networking Academy & OpenEDG Python Institute',
     issuerShort: 'Cisco',
     color: '#4f8ef7',
-    year: '2026',
+    year: '2024',
     skills: ['Python', 'Control Flow', 'Functions', 'Data Structures', 'Exception Handling', 'Algorithms'],
     desc: '30-hour certification covering Python fundamentals, control flow, functions, data structures, exception handling, and algorithmic problem-solving best practices.',
-    image: '/certs/PythonEssentials1_Cisco.jpg',
+    verifyNote: 'Certificate image available',
   },
   {
     title: 'Getting Started with Generative AI',
     issuer: 'IBM SkillsBuild',
     issuerShort: 'IBM',
     color: '#a78bfa',
-    year: '2026',
+    year: '2024',
     skills: ['LLMs', 'AI Ethics', 'Prompt Engineering', 'IBM Granite', 'Responsible AI', 'AI Risk Management'],
     desc: 'Earned IBM credential demonstrating knowledge of Generative AI, LLMs, AI ethics, prompt engineering, and AI risk management. Includes hands-on exposure to IBM Granite and AI Risk Atlas.',
-    image: '/certs/GenAI_IBM.png',
+    verifyNote: 'Certificate image available',
   },
   {
     title: 'Python Complete Course for Beginners',
     issuer: 'Udemy',
     issuerShort: 'Udemy',
     color: '#fb923c',
-    year: '2024',
+    year: '2023',
     skills: ['Python', 'OOP', 'Inheritance', 'Exception Handling', 'File Operations', 'Data Types'],
     desc: 'Comprehensive Python course covering variables, data types, object-oriented programming, inheritance, exception handling, file operations, and core programming concepts.',
-    image: '/certs/python_udemy.jpg',
+    verifyNote: 'Certificate image available',
+  },
+
+  // ── NEW 8 ────────────────────────────────────────────────────────────────────
+  {
+    title: 'Bharatiya Antariksh Hackathon 2026',
+    issuer: 'ISRO / Hack2Skill',
+    issuerShort: 'ISRO',
+    color: '#f472b6',
+    year: '2026',
+    skills: ['Problem Solving', 'Innovation', 'Analytical Thinking', 'Space Technology', 'Ideation'],
+    desc: 'Participated in the Bharatiya Antariksh Hackathon 2026 presented by ISRO and Hack2Skill, working on real-world space and technology challenges. Successfully submitted an innovative idea, strengthening problem-solving, analytical thinking, and technology-driven innovation skills.',
+    verifyNote: 'Certificate image available — place in /public/certs/isro-hackathon.png',
+  },
+  {
+    title: 'Secure Long-Distance Communication Using Quantum Key Distribution',
+    issuer: 'D.Y. Patil RAIT / RAIT ACM',
+    issuerShort: 'ACM',
+    color: '#22d3ee',
+    year: '2024',
+    skills: ['Quantum Computing', 'Cryptography', 'QKD', 'Cybersecurity', 'Information Security'],
+    desc: 'Attended an international webinar on Quantum Key Distribution organized by RAIT IT Department in collaboration with RAIT ACM. Gained exposure to quantum-based secure communication principles and how QKD applies quantum mechanics to information security challenges.',
+    verifyNote: 'Certificate image available — place in /public/certs/qkd-webinar.png',
+  },
+  {
+    title: 'Google Gemini QuizOff 2026 – 100K Special Certificate',
+    issuer: 'CampusCrew',
+    issuerShort: 'CC',
+    color: '#4ade80',
+    year: '2026',
+    skills: ['Generative AI', 'Google Gemini', 'AI Concepts', 'Competitive Learning'],
+    desc: 'Participated in CampusCrew\'s Google Gemini QuizOff 2026, an AI-focused competitive learning experience testing knowledge of Google Gemini and artificial intelligence. Engaged with current developments in generative AI while strengthening critical thinking under time-bound conditions.',
+    verifyNote: 'Certificate image available — place in /public/certs/gemini-quizoff.png',
+  },
+  {
+    title: 'User-Centric Computing for Human-Computer Interaction',
+    issuer: 'NPTEL / IIT Guwahati',
+    issuerShort: 'NPTEL',
+    color: '#a78bfa',
+    year: '2024',
+    skills: ['HCI', 'Usability', 'UX Design', 'Human-Centered Design', 'Interactive Systems'],
+    desc: 'Completed 8-week NPTEL course on Human-Computer Interaction from IIT Guwahati with 63% consolidated score and Elite certification. Developed understanding of usability, human-centered design principles, and how user needs should guide interactive system development.',
+    verifyNote: 'Certificate image available — place in /public/certs/nptel-hci.png',
+  },
+  {
+    title: 'Python Basics for Data Science',
+    issuer: 'IBM / edX',
+    issuerShort: 'IBM',
+    color: '#fb923c',
+    year: '2024',
+    skills: ['Python', 'Data Science', 'NumPy', 'Pandas', 'Data Analysis', 'Machine Learning'],
+    desc: 'Completed IBM\'s Python Basics for Data Science course on edX, strengthening Python programming fundamentals with a focus on data science workflows. Built a solid foundation for applying Python to data analysis, AI, and machine learning pipelines.',
+    verifyNote: 'Certificate image available — place in /public/certs/ibm-python-ds.png',
+  },
+  {
+    title: 'Soft Skill Development',
+    issuer: 'NPTEL / IIT Kharagpur',
+    issuerShort: 'NPTEL',
+    color: '#f59e0b',
+    year: '2024',
+    skills: ['Communication', 'Professional Skills', 'Interpersonal Skills', 'Workplace Readiness'],
+    desc: 'Completed 8-week NPTEL Soft Skill Development course from IIT Kharagpur with 72% consolidated score, achieving Top 5% distinction among certified candidates. Focused on professional communication, interpersonal skills, and workplace readiness to complement technical engineering expertise.',
+    verifyNote: 'Certificate image available — place in /public/certs/nptel-softskills.png',
+  },
+  {
+    title: '5-Day AI Agents: Intensive Vibe Coding Course',
+    issuer: 'Kaggle × Google',
+    issuerShort: 'Kaggle',
+    color: '#4f8ef7',
+    year: '2025',
+    skills: ['AI Agents', 'LLMs', 'Vibe Coding', 'Generative AI', 'Agent Workflows'],
+    desc: 'Completed Kaggle\'s intensive AI Agents course in collaboration with Google, gaining hands-on exposure to agent-based AI development and AI-assisted coding workflows. Explored how AI agents can support development tasks and how generative AI is evolving beyond simple Q&A into practical agentic systems.',
+    verifyNote: 'Certificate image available — place in /public/certs/kaggle-ai-agents.png',
+  },
+  {
+    title: 'QuizOff 2026: India\'s Biggest AI Quiz',
+    issuer: 'CampusCrew × Unstop',
+    issuerShort: 'CC',
+    color: '#34d399',
+    year: '2026',
+    skills: ['Artificial Intelligence', 'AI Concepts', 'Competitive Knowledge', 'Machine Learning'],
+    desc: 'Participated in QuizOff 2026, India\'s Biggest AI Quiz organized by CampusCrew on Unstop. Tested and applied AI knowledge in a large-scale competitive environment, reinforcing technical understanding of artificial intelligence concepts and strengthening a continuous-learning mindset.',
+    verifyNote: 'Certificate image available — place in /public/certs/quizoff-2026.png',
   },
 ]
 
 export default function Certificates() {
   const [ref, inView] = useInView()
-  const [lightbox, setLightbox] = useState(null)
 
   return (
     <section id="certificates" className="py-24 px-4 bg-surface/30" ref={ref}>
@@ -74,9 +154,10 @@ export default function Certificates() {
               key={cert.title}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              transition={{ duration: 0.5, delay: i * 0.07 }}
               className="glass rounded-2xl overflow-hidden group hover:border-white/10 transition-all duration-300 hover:-translate-y-0.5"
             >
+              {/* Top accent bar */}
               <div className="h-0.5 w-full" style={{ background: `linear-gradient(to right, ${cert.color}80, transparent)` }} />
 
               <div className="p-6">
@@ -100,6 +181,7 @@ export default function Certificates() {
                 <h3 className="font-display font-semibold text-white text-base mb-2 leading-snug">{cert.title}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed mb-4">{cert.desc}</p>
 
+                {/* Skills */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {cert.skills.map(s => (
                     <span key={s} className="px-2 py-0.5 rounded text-xs font-mono"
@@ -109,61 +191,27 @@ export default function Certificates() {
                   ))}
                 </div>
 
-                {/* Certificate image — click to zoom */}
-                <div
-                  className="relative mt-2 rounded-xl overflow-hidden cursor-pointer border border-white/5 hover:border-white/20 transition-colors group/img"
-                  onClick={() => setLightbox(cert)}
-                >
-                  <img
-                    src={cert.image}
-                    alt={`${cert.title} certificate`}
-                    className="w-full object-cover max-h-40 rounded-xl"
-                    onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }}
-                  />
-                  {/* Fallback if image missing or wrong filename */}
-                  <div className="hidden items-center justify-center h-16 text-xs text-muted font-mono bg-white/3 rounded-xl">
-                    Image not found — check /public/certs/ filename
-                  </div>
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center rounded-xl">
-                    <div className="flex items-center gap-1.5 text-white text-xs font-mono">
-                      <ZoomIn size={14} /> Click to view full
-                    </div>
-                  </div>
+                {/* Image note */}
+                <div className="flex items-center gap-1.5 text-xs text-muted border-t border-white/5 pt-3">
+                  <Image size={11} />
+                  <span>{cert.verifyNote}</span>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
-      </div>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'rgba(5,5,8,0.95)', backdropFilter: 'blur(16px)' }}
-            onClick={() => setLightbox(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
-              className="relative max-w-2xl w-full"
-              onClick={e => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-white font-display font-semibold text-sm">{lightbox.title}</p>
-                <button onClick={() => setLightbox(null)}
-                  className="w-8 h-8 rounded-lg glass flex items-center justify-center text-muted hover:text-white transition-colors">
-                  <X size={15} />
-                </button>
-              </div>
-              <img src={lightbox.image} alt={lightbox.title}
-                className="w-full rounded-2xl border border-white/10 shadow-2xl" />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Note about cert images */}
+        <motion.div initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="mt-6 glass rounded-xl p-4 flex items-start gap-3">
+          <Award size={16} className="text-accent mt-0.5 flex-shrink-0" />
+          <p className="text-sm text-gray-400">
+            Certificate images can be added by placing them in <code className="text-accent text-xs">/public/certs/</code> folder
+            and linking them in <code className="text-accent text-xs">Certificates.jsx</code>. I hold 12 certificates + 1 Social Wing leadership certificate.
+          </p>
+        </motion.div>
+      </div>
     </section>
   )
 }
