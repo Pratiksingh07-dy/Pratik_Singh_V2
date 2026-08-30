@@ -21,6 +21,7 @@ import ProjectDetail from './components/ProjectDetail'
 import CursorGlow from './components/CursorGlow'
 import ResumeModal from './components/ResumeModal'
 import AiChat from './components/AiChat'
+import LeetCode from './components/LeetCode'
 
 export const ThemeContext = createContext({ dark: true, toggle: () => {} })
 export const useTheme = () => useContext(ThemeContext)
@@ -62,6 +63,7 @@ export default function App() {
           <CurrentWork />
           <Achievements />
           <Certificates />
+          <LeetCode />
           <Leadership />
           <BuildWithMe />
           <ContactForm />
