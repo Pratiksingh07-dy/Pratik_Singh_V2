@@ -56,7 +56,7 @@ export default function Navbar() {
             >
               {dark ? <Sun size={15} /> : <Moon size={15} />}
             </button>
-            <a href="https://drive.google.com/file/d/1k1Awidjqom1f0dOMJknEXRzHCF15gWKO/view"
+            <a href="https://drive.google.com/file/d/1k1Awidjqom1f0dOMJknEXRzHCF15gWKO/view?usp=sharing"
               target="_blank" rel="noopener noreferrer" className="btn-primary text-xs">
               Resume
             </a>

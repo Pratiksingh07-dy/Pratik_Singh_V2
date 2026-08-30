@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ExternalLink } from 'lucide-react'
 
-const RESUME_URL = 'https://drive.google.com/file/d/1k1Awidjqom1f0dOMJknEXRzHCF15gWKO/view'
+const RESUME_URL = 'https://drive.google.com/file/d/1k1Awidjqom1f0dOMJknEXRzHCF15gWKO/view?usp=sharing'
 const RESUME_OPEN = 'https://drive.google.com/file/d/1k1Awidjqom1f0dOMJknEXRzHCF15gWKO/view'
 export default function ResumeModal({ open, onClose }) {
   useEffect(() => {
