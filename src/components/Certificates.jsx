@@ -1,217 +1,121 @@
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { Award, X, ExternalLink, ArrowRight } from 'lucide-react'
 import { useInView } from './useInView'
-import { Award, Image } from 'lucide-react'
+import { certificates } from '../data/certificates.js'
 
-const certs = [
-  // ── EXISTING 4 ──────────────────────────────────────────────────────────────
-  {
-    title: 'Generative AI and ChatGPT – Self Paced',
-    issuer: 'GeeksforGeeks',
-    issuerShort: 'GFG',
-    color: '#4ade80',
-    year: '2024',
-    skills: ['Generative AI', 'Prompt Engineering', 'Transformer Models', 'AI Model Development', 'Machine Learning'],
-    desc: 'Gained strong foundation in Generative AI concepts, Prompt Engineering, Transformer Models, and practical ChatGPT applications. Built skills to develop and integrate AI-powered solutions.',
-    verifyNote: 'Certificate image available',
-  },
-  {
-    title: 'Python Essentials 1',
-    issuer: 'Cisco Networking Academy & OpenEDG Python Institute',
-    issuerShort: 'Cisco',
-    color: '#4f8ef7',
-    year: '2024',
-    skills: ['Python', 'Control Flow', 'Functions', 'Data Structures', 'Exception Handling', 'Algorithms'],
-    desc: '30-hour certification covering Python fundamentals, control flow, functions, data structures, exception handling, and algorithmic problem-solving best practices.',
-    verifyNote: 'Certificate image available',
-  },
-  {
-    title: 'Getting Started with Generative AI',
-    issuer: 'IBM SkillsBuild',
-    issuerShort: 'IBM',
-    color: '#a78bfa',
-    year: '2024',
-    skills: ['LLMs', 'AI Ethics', 'Prompt Engineering', 'IBM Granite', 'Responsible AI', 'AI Risk Management'],
-    desc: 'Earned IBM credential demonstrating knowledge of Generative AI, LLMs, AI ethics, prompt engineering, and AI risk management. Includes hands-on exposure to IBM Granite and AI Risk Atlas.',
-    verifyNote: 'Certificate image available',
-  },
-  {
-    title: 'Python Complete Course for Beginners',
-    issuer: 'Udemy',
-    issuerShort: 'Udemy',
-    color: '#fb923c',
-    year: '2023',
-    skills: ['Python', 'OOP', 'Inheritance', 'Exception Handling', 'File Operations', 'Data Types'],
-    desc: 'Comprehensive Python course covering variables, data types, object-oriented programming, inheritance, exception handling, file operations, and core programming concepts.',
-    verifyNote: 'Certificate image available',
-  },
+const TYPES = { course: 'Courses', event: 'Events & Competitions' }
 
-  // ── NEW 8 ────────────────────────────────────────────────────────────────────
-  {
-    title: 'Bharatiya Antariksh Hackathon 2026',
-    issuer: 'ISRO / Hack2Skill',
-    issuerShort: 'ISRO',
-    color: '#f472b6',
-    year: '2026',
-    skills: ['Problem Solving', 'Innovation', 'Analytical Thinking', 'Space Technology', 'Ideation'],
-    desc: 'Participated in the Bharatiya Antariksh Hackathon 2026 presented by ISRO and Hack2Skill, working on real-world space and technology challenges. Successfully submitted an innovative idea, strengthening problem-solving, analytical thinking, and technology-driven innovation skills.',
-    verifyNote: 'Certificate image available — place in /public/certs/isro-hackathon.png',
-  },
-  {
-    title: 'Secure Long-Distance Communication Using Quantum Key Distribution',
-    issuer: 'D.Y. Patil RAIT / RAIT ACM',
-    issuerShort: 'ACM',
-    color: '#22d3ee',
-    year: '2024',
-    skills: ['Quantum Computing', 'Cryptography', 'QKD', 'Cybersecurity', 'Information Security'],
-    desc: 'Attended an international webinar on Quantum Key Distribution organized by RAIT IT Department in collaboration with RAIT ACM. Gained exposure to quantum-based secure communication principles and how QKD applies quantum mechanics to information security challenges.',
-    verifyNote: 'Certificate image available — place in /public/certs/qkd-webinar.png',
-  },
-  {
-    title: 'Google Gemini QuizOff 2026 – 100K Special Certificate',
-    issuer: 'CampusCrew',
-    issuerShort: 'CC',
-    color: '#4ade80',
-    year: '2026',
-    skills: ['Generative AI', 'Google Gemini', 'AI Concepts', 'Competitive Learning'],
-    desc: 'Participated in CampusCrew\'s Google Gemini QuizOff 2026, an AI-focused competitive learning experience testing knowledge of Google Gemini and artificial intelligence. Engaged with current developments in generative AI while strengthening critical thinking under time-bound conditions.',
-    verifyNote: 'Certificate image available — place in /public/certs/gemini-quizoff.png',
-  },
-  {
-    title: 'User-Centric Computing for Human-Computer Interaction',
-    issuer: 'NPTEL / IIT Guwahati',
-    issuerShort: 'NPTEL',
-    color: '#a78bfa',
-    year: '2024',
-    skills: ['HCI', 'Usability', 'UX Design', 'Human-Centered Design', 'Interactive Systems'],
-    desc: 'Completed 8-week NPTEL course on Human-Computer Interaction from IIT Guwahati with 63% consolidated score and Elite certification. Developed understanding of usability, human-centered design principles, and how user needs should guide interactive system development.',
-    verifyNote: 'Certificate image available — place in /public/certs/nptel-hci.png',
-  },
-  {
-    title: 'Python Basics for Data Science',
-    issuer: 'IBM / edX',
-    issuerShort: 'IBM',
-    color: '#fb923c',
-    year: '2024',
-    skills: ['Python', 'Data Science', 'NumPy', 'Pandas', 'Data Analysis', 'Machine Learning'],
-    desc: 'Completed IBM\'s Python Basics for Data Science course on edX, strengthening Python programming fundamentals with a focus on data science workflows. Built a solid foundation for applying Python to data analysis, AI, and machine learning pipelines.',
-    verifyNote: 'Certificate image available — place in /public/certs/ibm-python-ds.png',
-  },
-  {
-    title: 'Soft Skill Development',
-    issuer: 'NPTEL / IIT Kharagpur',
-    issuerShort: 'NPTEL',
-    color: '#f59e0b',
-    year: '2024',
-    skills: ['Communication', 'Professional Skills', 'Interpersonal Skills', 'Workplace Readiness'],
-    desc: 'Completed 8-week NPTEL Soft Skill Development course from IIT Kharagpur with 72% consolidated score, achieving Top 5% distinction among certified candidates. Focused on professional communication, interpersonal skills, and workplace readiness to complement technical engineering expertise.',
-    verifyNote: 'Certificate image available — place in /public/certs/nptel-softskills.png',
-  },
-  {
-    title: '5-Day AI Agents: Intensive Vibe Coding Course',
-    issuer: 'Kaggle × Google',
-    issuerShort: 'Kaggle',
-    color: '#4f8ef7',
-    year: '2025',
-    skills: ['AI Agents', 'LLMs', 'Vibe Coding', 'Generative AI', 'Agent Workflows'],
-    desc: 'Completed Kaggle\'s intensive AI Agents course in collaboration with Google, gaining hands-on exposure to agent-based AI development and AI-assisted coding workflows. Explored how AI agents can support development tasks and how generative AI is evolving beyond simple Q&A into practical agentic systems.',
-    verifyNote: 'Certificate image available — place in /public/certs/kaggle-ai-agents.png',
-  },
-  {
-    title: 'QuizOff 2026: India\'s Biggest AI Quiz',
-    issuer: 'CampusCrew × Unstop',
-    issuerShort: 'CC',
-    color: '#34d399',
-    year: '2026',
-    skills: ['Artificial Intelligence', 'AI Concepts', 'Competitive Knowledge', 'Machine Learning'],
-    desc: 'Participated in QuizOff 2026, India\'s Biggest AI Quiz organized by CampusCrew on Unstop. Tested and applied AI knowledge in a large-scale competitive environment, reinforcing technical understanding of artificial intelligence concepts and strengthening a continuous-learning mindset.',
-    verifyNote: 'Certificate image available — place in /public/certs/quizoff-2026.png',
-  },
-]
+function CertCard({ cert, index, inView, onOpen }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: Math.min(index, 6) * 0.08 }}
+      className="group relative h-[250px] w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] hover:z-30"
+    >
+      <div
+        role="button" tabIndex={0}
+        onClick={() => onOpen(cert)}
+        onKeyDown={e => e.key === 'Enter' && onOpen(cert)}
+        className="hover-solid glass absolute inset-x-0 top-0 min-h-full flex flex-col rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 group-hover:scale-[1.05] group-hover:shadow-2xl group-hover:shadow-black/50 group-hover:border-white/20"
+      >
+        <div className="relative h-32 flex-shrink-0 overflow-hidden flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${cert.color}30, transparent)` }}>
+          <Award size={28} style={{ color: cert.color }} className="opacity-60" />
+          <img src={cert.image} alt={cert.title} loading="lazy" onError={e => { e.currentTarget.style.display = 'none' }}
+            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+        </div>
+
+        <div className="p-4 flex flex-col flex-1">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span className="text-[11px] text-muted truncate">{cert.issuer}</span>
+            <span className="text-[11px] font-mono flex-shrink-0" style={{ color: cert.color }}>{cert.year}</span>
+          </div>
+          <h3 className="font-display font-semibold text-white text-sm leading-snug line-clamp-2">{cert.title}</h3>
+
+          <div className="max-h-0 opacity-0 overflow-hidden transition-all duration-300 group-hover:max-h-52 group-hover:opacity-100 group-hover:mt-3">
+            <p className="text-xs text-gray-400 leading-relaxed line-clamp-3 mb-2.5">{cert.desc}</p>
+            <div className="flex flex-wrap gap-1 mb-3">
+              {cert.skills.slice(0, 3).map(s => (
+                <span key={s} className="px-1.5 py-0.5 rounded text-[10px] font-mono" style={{ background: `${cert.color}12`, color: cert.color, border: `1px solid ${cert.color}25` }}>{s}</span>
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: cert.color }}>View certificate <ArrowRight size={12} /></span>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
 
 export default function Certificates() {
   const [ref, inView] = useInView()
+  const [filter, setFilter] = useState('all')
+  const [open, setOpen] = useState(null)
+
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    const h = e => e.key === 'Escape' && setOpen(null)
+    window.addEventListener('keydown', h)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', h) }
+  }, [open])
+
+  const count = k => (k === 'all' ? certificates.length : certificates.filter(c => c.type === k).length)
+  const tabs = ['all', ...Object.keys(TYPES)].filter(k => k === 'all' || count(k) > 0)
+  const shown = filter === 'all' ? certificates : certificates.filter(c => c.type === filter)
 
   return (
     <section id="certificates" className="py-24 px-4 bg-surface/30" ref={ref}>
       <div className="max-w-6xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }} className="mb-12">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="mb-10">
           <div className="flex items-center gap-3 mb-4">
             <span className="font-mono text-xs text-accent tracking-widest uppercase">08 / Certificates</span>
             <div className="flex-1 h-px bg-border" />
           </div>
-          <h2 className="section-title text-4xl sm:text-5xl text-white mb-3">
-            Certifi<span className="text-accent">cations</span>
-          </h2>
-          <p className="text-gray-400 text-base max-w-xl">
-            Credentials earned through dedicated learning across AI, ML, and software development platforms.
-          </p>
+          <h2 className="section-title text-4xl sm:text-5xl text-white mb-3">Certifi<span className="text-accent">cations</span></h2>
+          <p className="text-gray-400 text-base max-w-xl">{certificates.length} credentials across AI, ML, software development and competitions. Hover for a preview, click to view the certificate.</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
-          {certs.map((cert, i) => (
-            <motion.div
-              key={cert.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="glass rounded-2xl overflow-hidden group hover:border-white/10 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              {/* Top accent bar */}
-              <div className="h-0.5 w-full" style={{ background: `linear-gradient(to right, ${cert.color}80, transparent)` }} />
+        {tabs.length > 2 && (
+          <div className="flex flex-wrap gap-2 mb-8">
+            {tabs.map(k => (
+              <button key={k} onClick={() => setFilter(k)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors border ${filter === k ? 'bg-accent/15 text-accent border-accent/40' : 'text-muted border-border hover:text-white hover:border-white/20'}`}>
+                {k === 'all' ? 'All' : TYPES[k]} <span className="opacity-60">({count(k)})</span>
+              </button>
+            ))}
+          </div>
+        )}
 
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-display font-bold text-sm"
-                      style={{ background: `${cert.color}15`, color: cert.color, border: `1px solid ${cert.color}25` }}>
-                      {cert.issuerShort.slice(0, 2)}
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted">{cert.issuer}</p>
-                      <p className="text-xs font-mono mt-0.5" style={{ color: cert.color }}>{cert.year}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono flex-shrink-0"
-                    style={{ background: `${cert.color}10`, color: cert.color, border: `1px solid ${cert.color}20` }}>
-                    <Award size={11} />Certified
-                  </div>
-                </div>
-
-                <h3 className="font-display font-semibold text-white text-base mb-2 leading-snug">{cert.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed mb-4">{cert.desc}</p>
-
-                {/* Skills */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {cert.skills.map(s => (
-                    <span key={s} className="px-2 py-0.5 rounded text-xs font-mono"
-                      style={{ background: `${cert.color}10`, color: cert.color, border: `1px solid ${cert.color}20` }}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Image note */}
-                <div className="flex items-center gap-1.5 text-xs text-muted border-t border-white/5 pt-3">
-                  <Image size={11} />
-                  <span>{cert.verifyNote}</span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+        <div className="flex flex-wrap justify-center gap-5 pb-24">
+          {shown.map((c, i) => <CertCard key={c.id} cert={c} index={i} inView={inView} onOpen={setOpen} />)}
         </div>
-
-        {/* Note about cert images */}
-        <motion.div initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-6 glass rounded-xl p-4 flex items-start gap-3">
-          <Award size={16} className="text-accent mt-0.5 flex-shrink-0" />
-          <p className="text-sm text-gray-400">
-            Certificate images can be added by placing them in <code className="text-accent text-xs">/public/certs/</code> folder
-            and linking them in <code className="text-accent text-xs">Certificates.jsx</code>. I hold 12 certificates + 1 Social Wing leadership certificate.
-          </p>
-        </motion.div>
       </div>
+
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-8 overflow-y-auto" style={{ background: 'rgba(5,5,8,0.94)', backdropFilter: 'blur(16px)' }} onClick={() => setOpen(null)}>
+          <div className="w-full max-w-3xl glass-bright rounded-3xl overflow-hidden mb-8" onClick={e => e.stopPropagation()}>
+            <div className="h-1 w-full" style={{ background: `linear-gradient(to right, ${open.color}, transparent)` }} />
+            <div className="p-6">
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <p className="text-xs font-mono mb-1" style={{ color: open.color }}>{open.issuer} · {open.year}</p>
+                  <h3 className="font-display font-bold text-white text-xl leading-snug">{open.title}</h3>
+                </div>
+                <button onClick={() => setOpen(null)} className="w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"><X size={18} /></button>
+              </div>
+              <img src={open.image} alt={open.title} className="w-full rounded-2xl border border-white/10 mb-5" onError={e => { e.currentTarget.style.display = 'none' }} />
+              <p className="text-sm text-gray-400 leading-relaxed mb-4">{open.desc}</p>
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {open.skills.map(s => <span key={s} className="px-2 py-0.5 rounded text-xs font-mono" style={{ background: `${open.color}12`, color: open.color, border: `1px solid ${open.color}25` }}>{s}</span>)}
+              </div>
+              {open.verifyUrl && <a href={open.verifyUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm"><ExternalLink size={14} />Verify credential</a>}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
