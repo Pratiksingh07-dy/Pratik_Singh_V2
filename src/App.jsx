@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Internship from './components/Internship'
 import Journey from './components/Journey'
 import Education from './components/Education'
 import CurrentWork from './components/CurrentWork'
@@ -23,7 +24,7 @@ import ResumeModal from './components/ResumeModal'
 import AiChat from './components/AiChat'
 import LeetCode from './components/LeetCode'
 
-export const ThemeContext = createContext({ dark: true, toggle: () => {} })
+export const ThemeContext = createContext({ dark: true, toggle: () => { } })
 export const useTheme = () => useContext(ThemeContext)
 
 export default function App() {
@@ -58,6 +59,7 @@ export default function App() {
           <About />
           <Skills />
           <Projects onProjectClick={setActiveProject} />
+          <Internship />
           <Journey />
           <Education />
           <CurrentWork />
