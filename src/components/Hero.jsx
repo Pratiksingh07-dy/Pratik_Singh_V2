@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useTheme } from '../App'
 import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, FileText, ArrowDown, MapPin, Sparkles, Code2 } from 'lucide-react'
+import { projects } from '../data/projects.js'
+import { certificates } from '../data/certificates.js'
 
 const ROLES = [
   'AI & ML Engineer',
@@ -94,9 +96,9 @@ export default function Hero() {
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-6 mt-10 justify-center md:justify-start">
               {[
-                { num: '4+', label: 'AI Projects Built' },
-                { num: '4', label: 'Certifications' },
-                { num: '75+', label: 'DSA Problems' },
+                { num: `${projects.length}`, label: 'AI Projects Built' },
+                { num: `${certificates.length}`, label: 'Certifications' },
+                { num: '265+', label: 'DSA Problems' },
                 { num: '2027', label: 'Graduating' },
               ].map(s => (
                 <div key={s.label} className="text-center">
@@ -142,21 +144,21 @@ function LeetCodeWidget() {
 
   useEffect(() => {
     fetch('https://leetcode-stats-api.herokuapp.com/pratiksingh07')
-  .then(r => r.json())
-  .then(d => {
-    setData({
-      totalSolved: d.totalSolved,
-      easySolved: d.easySolved,
-      mediumSolved: d.mediumSolved,
-      hardSolved: d.hardSolved
-    })
-    setLoading(false)
-  })
-  .catch(() => {
-    // Fallback to your real current stats
-    setData({ totalSolved: 128, easySolved: 39, mediumSolved: 64, hardSolved: 25 })
-    setLoading(false)
-  })
+      .then(r => r.json())
+      .then(d => {
+        setData({
+          totalSolved: d.totalSolved,
+          easySolved: d.easySolved,
+          mediumSolved: d.mediumSolved,
+          hardSolved: d.hardSolved
+        })
+        setLoading(false)
+      })
+      .catch(() => {
+        // Fallback to your real current stats
+        setData({ totalSolved: 265, easySolved: 75, mediumSolved: 131, hardSolved: 59 })
+        setLoading(false)
+      })
   }, [])
 
   return (
