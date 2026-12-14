@@ -1,69 +1,35 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Send, Bot, User, Sparkles, RotateCcw } from 'lucide-react'
+import { buildSystemPrompt } from '../data/knowledge.js'
 
-const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY
+// Only used on your own PC (npm run dev). On the live site the key stays on the server.
+const DEV_KEY = import.meta.env.DEV ? import.meta.env.VITE_GROQ_API_KEY : undefined
 
-const SYSTEM_PROMPT = `You are Pratik's AI assistant on his personal portfolio website. Your job is to answer questions about Pratik Singh in a helpful, friendly, and professional way — like a smart personal assistant who knows everything about him.
-
-Here is everything you know about Pratik:
-
-PERSONAL:
-- Full name: Pratik Singh
-- Based in Mumbai, Maharashtra, India
-- Final year B.E. student in Computer Science (AI & ML) at DY Patil University, Navi Mumbai
-- Graduating in 2027
-- Open to AI/ML roles, internships, and collaborations
-
-SKILLS & TECH STACK:
-- Languages: Python, JavaScript, TypeScript, SQL
-- AI/ML: Machine Learning, Deep Learning, NLP, Computer Vision, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn
-- Generative AI: LangChain, LangGraph, RAG, Hugging Face, Sentence Transformers, Vector Embeddings, LLM Integration, Prompt Engineering
-- Computer Vision: OpenCV, TensorFlow, Keras, MobileNetV2, CNN, LSTM
-- Backend: FastAPI, Django, Node.js, Express.js, REST APIs, JWT, Pydantic, SQLAlchemy
-- Databases: MongoDB Atlas, PostgreSQL, ChromaDB
-- Frontend: React, Tailwind CSS, HTML, CSS
-- Tools: Git, GitHub, Docker, Vercel, Postman, VS Code
-- Environments: Jupyter Notebook, Google Colab, Kaggle, Anaconda
-
-PROJECTS:
-1. QRFolio — AI-powered portfolio platform with RAG-based recruiter assistant. Built with React, FastAPI, LangChain, ChromaDB, Sentence Transformers, MongoDB Atlas. Features ATS resume analysis, QR code sharing, JWT auth. This is his flagship project.
-2. RailMind AI — Railway incident management platform. Backend lead. Built with FastAPI, PostgreSQL, SQLAlchemy, JWT, Pydantic. Features trust score system, RBAC, analytics dashboard.
-3. Surveil-AI — Real-time violence detection system using CNN-LSTM hybrid (MobileNetV2 + LSTM). Built with TensorFlow, Keras, OpenCV. Works on live webcam feeds and CCTV footage.
-4. AI Interview Evaluator — NLP platform that evaluates interview responses. Detects filler words, scores semantic relevance using Sentence Transformers, gives structured feedback.
-
-CERTIFICATIONS:
-1. Generative AI and ChatGPT – Self Paced (GeeksforGeeks, 2024)
-2. Python Essentials 1 (Cisco Networking Academy & OpenEDG Python Institute, 2024)
-3. Getting Started with Generative AI (IBM SkillsBuild, 2024)
-4. Python Complete Course for Beginners (Udemy, 2023)
-
-LEADERSHIP & EXTRACURRICULAR:
-- Marketing Head, Social Wing, RAIT (2024–2025)
-- Led a team of 13 members
-- Organized Udaan (7km fundraising marathon), blood donation camps, tree plantation drives, orphanage/NGO celebrations, old age home visits
-- Developed strong leadership, communication, event planning, and team management skills
-- Describes this role as transformative — went from introvert to confident leader
-
-CONTACT:
-- Email: pratiksingh2205@gmail.com
-- LinkedIn: linkedin.com/in/pratiksingh2005
-- GitHub: github.com/Pratiksingh07-dy
-- LeetCode: leetcode.com/u/pratiksingh07
-
-PERSONALITY & GOALS:
-- Passionate about building real-world AI systems that solve actual problems
-- Enjoys going deep into how things work — not just using tools but understanding them
-- Looking for opportunities in AI/ML engineering, generative AI, or full-stack AI product roles
-- Active DSA practitioner with 75+ problems solved on LeetCode
-
-RULES:
-- Only answer questions about Pratik. If asked something unrelated, politely redirect.
-- Be concise but informative. Don't write essays unless asked.
-- Be warm, professional, and confident when talking about Pratik's work.
-- If asked if Pratik is available or open to work — yes, absolutely.
-- Never make up information not listed above.`
-
+async function askAI(history) {
+  if (DEV_KEY) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${DEV_KEY}` },
+      body: JSON.stringify({
+        model: 'llama-3.1-8b-instant',
+        messages: [{ role: 'system', content: buildSystemPrompt() }, ...history],
+        max_tokens: 500,
+        temperature: 0.7,
+      }),
+    })
+    const data = await res.json()
+    return data.choices?.[0]?.message?.content
+  }
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: history }),
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error || 'Request failed')
+  return data.reply
+}
 const SUGGESTED = [
   'What projects has Pratik built?',
   'What is his tech stack?',
@@ -105,28 +71,11 @@ export default function AiChat() {
     setMessages(updated)
 
     try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${GROQ_API_KEY}`,
-        },
-        body: JSON.stringify({
-          model: 'llama-3.1-8b-instant',
-          messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
-            ...updated,
-          ],
-          max_tokens: 500,
-          temperature: 0.7,
-        }),
-      })
+      const reply = (await askAI(updated)) || "Sorry, I couldn't get a response. Try again!"
 
-      const data = await res.json()
-      const reply = data.choices?.[0]?.message?.content || "Sorry, I couldn't get a response. Try again!"
       setMessages(prev => [...prev, { role: 'assistant', content: reply }])
-    } catch {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Oops! Something went wrong. Please try again." }])
+    } catch (e) {
+      setMessages(prev => [...prev, { role: 'assistant', content: e.message || "Oops! Something went wrong. Please try again." }])
     } finally {
       setLoading(false)
     }
@@ -204,21 +153,19 @@ export default function AiChat() {
                     transition={{ duration: 0.2 }}
                     className={`flex items-start gap-2.5 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}
                   >
-                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      m.role === 'assistant'
-                        ? 'bg-accent/20'
-                        : 'bg-white/10'
-                    }`}>
+                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${m.role === 'assistant'
+                      ? 'bg-accent/20'
+                      : 'bg-white/10'
+                      }`}>
                       {m.role === 'assistant'
                         ? <Bot size={13} className="text-accent" />
                         : <User size={13} className="text-white" />
                       }
                     </div>
-                    <div className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
-                      m.role === 'assistant'
-                        ? 'bg-white/5 text-gray-300 rounded-tl-sm'
-                        : 'bg-accent text-white rounded-tr-sm'
-                    }`}>
+                    <div className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${m.role === 'assistant'
+                      ? 'bg-white/5 text-gray-300 rounded-tl-sm'
+                      : 'bg-accent text-white rounded-tr-sm'
+                      }`}>
                       {m.content}
                     </div>
                   </motion.div>
