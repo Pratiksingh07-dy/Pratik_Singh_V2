@@ -6,8 +6,8 @@ const achievements = [
   {
     icon: Zap,
     title: 'AI/ML Project Development',
-    desc: 'Built 4 production-grade AI/ML projects covering RAG, NLP, Computer Vision, and Backend Engineering.',
-    highlight: '4 Projects',
+    desc: 'Built multiple production-grade AI/ML projects covering RAG, NLP, Computer Vision, and Backend Engineering.',
+    highlight: 'Multiple Projects',
     accent: '#4f8ef7',
   },
   {
@@ -42,7 +42,7 @@ const achievements = [
     icon: BookOpen,
     title: 'Continuous Learning',
     desc: 'Actively solving DSA problems daily, deepening ML theory, and hands-on experimentation with new AI technologies and research papers.',
-    highlight: '75+ DSA Solved',
+    highlight: '250+ DSA Solved',
     accent: '#fb923c',
   },
 ]
